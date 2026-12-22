@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#147d65" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script>
+			try {
+				const theme = localStorage.getItem('lifehub-theme');
+				document.documentElement.classList.toggle(
+					'dark',
+					theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)
+				);
+			} catch {
+				/* System styling remains available when storage is blocked. */
+			}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

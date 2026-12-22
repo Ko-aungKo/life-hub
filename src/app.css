@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	font-family:
+		'Inter',
+		ui-sans-serif,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		sans-serif;
+	--background: #f7f9f8;
+	--foreground: #1d2c27;
+	--card: #ffffff;
+	--card-foreground: #1d2c27;
+	--popover: #ffffff;
+	--popover-foreground: #1d2c27;
+	--primary: #147d65;
+	--primary-foreground: #ffffff;
+	--secondary: #edf3f0;
+	--secondary-foreground: #31463c;
+	--muted: #f0f4f2;
+	--muted-foreground: #617168;
+	--accent: #e4f3ec;
+	--accent-foreground: #126a55;
+	--destructive: #b42335;
+	--border: #e1e8e4;
+	--input: #d4dfd8;
+	--ring: #147d65;
+	--radius: 0.7rem;
+}
+.dark {
+	--background: #121a17;
+	--foreground: #e7eee9;
+	--card: #1a2420;
+	--card-foreground: #e7eee9;
+	--popover: #1a2420;
+	--popover-foreground: #e7eee9;
+	--primary: #75d6b2;
+	--primary-foreground: #103b2b;
+	--secondary: #26352d;
+	--secondary-foreground: #d8e5dd;
+	--muted: #233029;
+	--muted-foreground: #a6b8ad;
+	--accent: #234537;
+	--accent-foreground: #91e3bf;
+	--destructive: #ff9aa8;
+	--border: #314038;
+	--input: #405348;
+	--ring: #75d6b2;
+}
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+}
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply m-0 bg-background text-foreground antialiased;
+	}
+	button,
+	a,
+	input {
+		-webkit-tap-highlight-color: transparent;
+	}
+	button:not(:disabled),
+	a {
+		touch-action: manipulation;
+	}
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 4px;
+	}
+	::selection {
+		background: var(--accent);
+		color: var(--accent-foreground);
+	}
+}
+@layer components {
+	.panel {
+		@apply rounded-xl border bg-card;
+	}
+	.field {
+		@apply min-h-12 w-full rounded-lg border border-input bg-card px-3 text-base transition focus:border-primary;
+	}
+	.label {
+		@apply mb-2 block text-sm font-medium;
+	}
+	.muted {
+		@apply text-muted-foreground;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
